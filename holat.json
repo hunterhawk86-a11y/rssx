@@ -1,10 +1,21 @@
 {
-  "tg_offset": 428212732,
+  "tg_offset": 428212736,
   "tg_owner_id": "1656162436",
   "tg_chat_id": "-4956172423",
   "tg_chat_title": "In God we trust",
-  "user_id": "1390948342021120000",
-  "username": "astronomer_zero",
-  "last_id": "2138549113461338117",
-  "tirik": "2026-12-31"
+  "tirik": "2026-12-31",
+  "akkauntlar": {
+    "astronomer_zero": {
+      "nom": "astronomer_zero",
+      "user_id": "1390948342021120000",
+      "last_id": "2138549113461338117"
+    },
+    "tradingjip": {
+      "nom": "tradingjip",
+      "user_id": "1553700016161800194",
+      "last_id": "2138540629613265344"
+    }
+  },
+  "boshlangich": "astronomer_zero",
+  "buyruqlar_menyusi": 1
 }
