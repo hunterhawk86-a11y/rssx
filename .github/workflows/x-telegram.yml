@@ -1,0 +1,38 @@
+name: X postlari -> Telegram
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-telegram
+  cancel-in-progress: false
+
+jobs:
+  tekshirish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Yangi postlarni tekshirish
+        run: python3 bot.py --bir-marta
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          X_USERNAME: ${{ secrets.X_USERNAME }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+
+      - name: Holatni saqlash
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain holat.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add holat.json
+            git commit -m "Holat yangilandi"
+            git push
+          fi
